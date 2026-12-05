@@ -212,13 +212,13 @@ function renderChoreList(){
     const isClosed = done >= max;
 
     const countHtml = max > 1
-      ? `<span class="${isClosed ? 'count-full' : 'count-done'}">${done}/${max}회</span> · 주 최대 ${max}회`
-      : (isClosed ? `<span class="count-full">이번 주 완료됨</span>` : `주 1회`);
+      ? `<span class="${isClosed ? 'count-full' : 'count-done'}">(${done}/${max})</span>`
+      : (isClosed ? `<span class="count-full">(완료)</span>` : `<span class="count-once">(주1회)</span>`);
 
     const buttons = Object.keys(PEOPLE).map(p => {
       const info = PEOPLE[p];
-      return `<button class="done-btn ${info.btnClass}" data-chore="${id}" data-person="${p}" ${isClosed ? "disabled" : ""}>
-                ${info.label} 완료
+      return `<button class="done-btn ${info.btnClass}" data-chore="${id}" data-person="${p}" aria-label="${info.label} 완료" ${isClosed ? "disabled" : ""}>
+                ${info.label}
               </button>`;
     }).join("");
 
@@ -229,8 +229,8 @@ function renderChoreList(){
     return `
       <div class="chore-item ${isClosed ? "closed" : ""}">
         <div class="chore-info">
-          <div class="chore-name">${escapeHtml(chore.name)} · ${chore.score}점</div>
-          <div class="chore-meta">${countHtml}</div>
+          <span class="chore-name">${escapeHtml(chore.name)} · ${chore.score}점</span>
+          <span class="chore-meta">${countHtml}</span>
         </div>
         <div class="chore-actions">
           ${buttons}
